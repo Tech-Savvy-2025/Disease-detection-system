@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Patient{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="text-primary">Edit Patient</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn btn-success">
+            Update Patient
+        </button>
+    </form>
+
+</div>
+
+{% endblock %}

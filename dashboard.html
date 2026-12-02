@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2 class="text-primary">Welcome to COVID Detection AI Dashboard</h2>
+
+    <hr>
+
+    <div class="row">
+
+        <!-- Total Patients -->
+        <div class="col-md-4">
+            <div class="card shadow p-3 text-center">
+                <h4>Total Patients</h4>
+                <h2>{{ total_patients }}</h2>
+            </div>
+        </div>
+
+        <!-- Total Predictions -->
+        <div class="col-md-4">
+            <div class="card shadow p-3 text-center">
+                <h4>Total Predictions</h4>
+                <h2>{{ total_predictions }}</h2>
+            </div>
+        </div>
+
+        <!-- COVID Positive -->
+        <div class="col-md-4">
+            <div class="card shadow p-3 text-center">
+                <h4>COVID Positive</h4>
+                <h2>{{ covid_positive }}</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Search Form -->
+    <form action="{% url 'patient_list' %}" method="GET" class="mt-4">
+        <input type="text"
+               name="search"
+               class="form-control"
+               placeholder="Search Patient by Name">
+    </form>
+
+    <!-- Buttons -->
+    <div class="mt-4">
+
+        <a href="{% url 'add_patient' %}" class="btn btn-success">
+            Add Patient
+        </a>
+
+        <a href="{% url 'patient_list' %}" class="btn btn-dark">
+            View All Patients
+        </a>
+
+        <a href="{% url 'predict' %}" class="btn btn-warning">
+            Predict COVID
+        </a>
+
+        <a href="{% url 'prediction_history' %}" class="btn btn-primary">
+            Prediction History
+        </a>
+
+    </div>
+
+</div>
+<hr>
+
+<h3 class="mt-5">Prediction Analytics</h3>
+
+<canvas id="predictionChart"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const ctx = document.getElementById('predictionChart');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['COVID', 'Normal', 'Viral Pneumonia', 'Lung Opacity'],
+        datasets: [{
+            label: 'Total Predictions',
+            data: [
+                {{ covid_count }},
+                {{ normal_count }},
+                {{ viral_count }},
+                {{ opacity_count }}
+            ]
+        }]
+    },
+    options: {
+        responsive: true
+    }
+});
+</script>
+{% endblock %}
