@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Predict COVID{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="text-primary">COVID X-Ray Prediction</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <input type="file" name="image" accept="image/*" class="form-control" required>
+
+        <button type="submit" class="btn btn-success mt-3">
+            Predict
+        </button>
+    </form>
+
+    {% if result %}
+    <div class="alert alert-info mt-4">
+        <h4>Prediction: {{ result }}</h4>
+
+        {% if confidence %}
+            <p>Confidence: {{ confidence|floatformat:2 }}%</p>
+        {% endif %}
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}
