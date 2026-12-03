@@ -10,7 +10,7 @@ from django.http import HttpResponse
 from reportlab.pdfgen import canvas
 from .forms import PatientForm
 from .models import Patient, Prediction
-model=load_model("ml_model/covid_model.h5")
+
 def predict_covid(request):
     result = None
     confidence = None
@@ -36,7 +36,7 @@ def predict_covid(request):
             img_array,
             axis=0
         ) / 255.0
-
+model=load_model("ml_model/covid_model.h5")
         # Model prediction
         predictions = model.predict(img_array, verbose=0)[0]
 
