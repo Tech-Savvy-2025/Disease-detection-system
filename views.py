@@ -1,6 +1,4 @@
 import numpy as np
-from tensorflow.keras.models import load_model
-from tensorflow.keras.preprocessing import image
 import os
 from django.contrib.auth import authenticate,login,logout
 from django.shortcuts import render,redirect
@@ -16,7 +14,8 @@ def predict_covid(request):
     confidence = None
 
     if request.method == "POST":
-
+from tensorflow.keras.models import load_model
+from tensorflow.keras.preprocessing import image
         img_file = request.FILES["image"]
 
         path = "media/" + img_file.name
